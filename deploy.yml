@@ -1,0 +1,37 @@
+---
+- name: Deploy Docker Container
+  hosts: worker
+  become: yes
+
+  tasks:
+
+    - name: Remove old container
+      docker_container:
+        name: static-container
+        state: absent
+      ignore_errors: yes
+
+    - name: Remove old image
+      docker_image:
+        name: yourdockerhubusername/staticapp
+        tag: latest
+        state: absent
+      ignore_errors: yes
+
+    - name: Pull latest image
+      docker_image:
+        name: yourdockerhubusername/staticapp
+        tag: latest
+        source: pull
+
+    - name: Run container
+      docker_container:
+        name: static-container
+        image: yourdockerhubusername/staticapp:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "8085:80"
+
+
+
