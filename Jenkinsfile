@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "yourdockerhubusername/staticapp"
+        IMAGE_NAME = "shashi070703/staticapp"
         TAG = "latest"
     }
 
@@ -41,5 +41,3 @@ pipeline {
         }
     }
 }
-
-
